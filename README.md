@@ -67,6 +67,7 @@ Antes de comenzar:
 │ ├── inventory
 │ ├── playbook.yml
 │
+├── cleanup
 ├── README.md
 ```
 
@@ -78,6 +79,38 @@ Antes de comenzar:
 git clone https://github.com/tu-usuario/tu-repo.git
 cd tu-repo
 ```
+
+### 2. Instalar `gcloud`
+
+```sh
+# actualizar paquetes
+sudo apt update && sudo apt upgrade -y
+
+# Instalar dependencias
+sudo apt install apt-transport-https ca-certificates gnupg curl -y
+
+# Agregar repositorio de Google Cloud
+echo "deb [signed-by=/usr/share/keyrings/cloud.google.gpg] https://packages.cloud.google.com/apt cloud-sdk main" | sudo tee /etc/apt/sources.list.d/google-cloud-sdk.list
+
+# Agregar clave GPG
+curl https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo gpg --dearmor -o /usr/share/keyrings/cloud.google.gpg
+
+# Instalar gcloud
+sudo apt update
+sudo apt install google-cloud-cli -y
+
+# Verificar instalación
+gcloud version
+
+# Inicializar configuración
+gcloud init
+```
+
+Esto te permitirá:
+
+- Iniciar sesión con tu cuenta GCP
+- Seleccionar proyecto
+- Configurar región/zone
 
 ### 2. Iniciar Terraform
 
@@ -107,6 +140,30 @@ Una vez creada la infraestructura:
 cd ../ansible
 ansible-playbook -i inventory playbook.yml
 ```
+
+### Limpieza del entorno (Cleanup)
+
+Para evitar costos innecesarios y mantener un entorno limpio, este proyecto incluye un script de limpieza que elimina todos los recursos creados.
+
+**Ejecutar cleanup**
+
+```sh
+./cleanup
+```
+
+_Dale permisos de ejecución: `chmod +x cleanup`_.
+
+¿Qué hace este script?
+
+- Ejecuta terraform destroy
+- Elimina recursos creados en GCP:
+  - VPC
+  - Subredes
+  - Bastion Host
+  - Reglas de firewall
+  - Limpia archivos temporales si aplica
+
+Esta acción es **irreversible**. Todos los recursos serán eliminados permanentemente.
 
 ## Seguridad
 
