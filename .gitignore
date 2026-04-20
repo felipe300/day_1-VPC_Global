@@ -1,14 +1,9 @@
-.terraform/
-
-*.tfstate
-*.tfstate.*
-
-*.tfplan
-
-*.tfvars
-*.tfvars.json
-
-.terraform.lock.hcl
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/*.tfplan
+terraform/*.tfvars
+terraform/*.tfvars.json
 
 crash.log
 crash.*.log
@@ -19,29 +14,29 @@ override.tf.json
 *_override.tf.json
 
 *.retry
-
 inventory
 hosts
-
 *.vault
 vault.yml
 
 *.pem
 *.key
-*.pub
-
-*.json
+id_rsa
+id_ecdsa
 
 .gcloud/
+.config/gcloud/
+*service-account*.json
+application_default_credentials.json
+
+.aws/
+credentials
+config
 
 .DS_Store
-
 *~
-
 Thumbs.db
-
 .vscode/
-
 .idea/
 
 *.log

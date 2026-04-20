@@ -112,14 +112,39 @@ Esto te permitirá:
 - Seleccionar proyecto
 - Configurar región/zone
 
-### 2. Iniciar Terraform
+### 3. Iniciar Terraform
 
 ```bash
-cd terraform
+# Actualizar sistema
+sudo apt update && sudo apt upgrade -y
+
+# Instalar dependencias
+sudo apt install -y gnupg software-properties-common curl
+
+# Agregar la clave GPG de HashiCorp
+curl -fsSL https://apt.releases.hashicorp.com/gpg | \
+sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
+
+# Agregar el repositorio oficial
+echo "deb [signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] \
+https://apt.releases.hashicorp.com $(lsb_release -cs) main" | \
+sudo tee /etc/apt/sources.list.d/hashicorp.list
+
+# Instalar Terraform
+sudo apt update
+sudo apt install terraform -y
+
+# Verificar instalación
+terraform -version
+
+# Dentro de tu proyecto
+mkdir terraform && cd $_
 terraform init
 ```
 
-### 3. Aplicar Infraestructura
+Revisa la correcta instalación de terraform dependiendo de tu sistema operativo. Mira la documentación oficial de HashiCorp.
+
+### 4. Aplicar Infraestructura
 
 ```sh
 terraform apply
@@ -132,7 +157,7 @@ Esto creará:
 - Bastion host
 - Reglas de firewall
 
-### 4. Configurar con Ansible
+### 5. Configurar con Ansible
 
 Una vez creada la infraestructura:
 

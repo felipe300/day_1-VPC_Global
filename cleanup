@@ -1,3 +1,7 @@
 #!/usr/bin/env bash
 
-echo "hello"
+echo "Iniciando limpieza total de recursos de Terraform..."
+terraform destroy -auto-approve
+echo "Verificando si quedan instancias activas vía gcloud..."
+gcloud compute instances list
+echo "Limpieza completada."
